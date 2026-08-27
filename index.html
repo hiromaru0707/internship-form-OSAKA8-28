@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruitment & Internship Application Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP",
+                   "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: #f5f7fa;
+      color: #222;
+    }
+
+    .container {
+      width: min(92%, 720px);
+      margin: 48px auto;
+      background: #fff;
+      padding: 36px;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .description {
+      margin-top: 0;
+      margin-bottom: 32px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label,
+    .group-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .required {
+      margin-left: 6px;
+      color: #d93025;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccd1d9;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #4b72e6;
+      box-shadow: 0 0 0 3px rgba(75, 114, 230, 0.12);
+    }
+
+    .graduation-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border: 1px solid #ccd1d9;
+      border-radius: 10px;
+      cursor: pointer;
+      min-width: 130px;
+    }
+
+    .radio-option input {
+      width: auto;
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2f5bd3;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #eaf7ee;
+      color: #176b35;
+      line-height: 1.6;
+    }
+
+    .language-box {
+      padding: 16px;
+      border: 1px solid #d9dee8;
+      border-radius: 12px;
+      background: #fafbfc;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        margin: 20px auto;
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .graduation-row {
+        grid-template-columns: 1fr;
+      }
+
+      .radio-group {
+        flex-direction: column;
+      }
+
+      .radio-option {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 id="formTitle">Recruitment & Internship Application Form</h1>
+    <p class="description" id="formDescription">
+      Please complete the following form.<br />
+      All fields marked “Required” must be completed.
+    </p>
+
+    <form id="applicationForm"
+          action="https://formsubmit.co/marui.jobrec2@gmail.com"
+          method="POST">
+      <input type="hidden" name="_subject" value="New Recruitment / Internship Form Submission">
+      <input type="hidden" name="_template" value="table">
+
+      <!-- First item: Language selector -->
+      <div class="form-group language-box">
+        <label for="language" id="languageLabel">Language / 言語</label>
+        <select id="language" name="language" required>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="name">
+          <span id="nameLabel">Name</span><span class="required" data-required>Required</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="e.g. Taro Yamada"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="grade">
+          <span id="gradeLabel">Academic Year</span><span class="required" data-required>Required</span>
+        </label>
+        <select id="grade" name="grade" required>
+          <option value="" id="gradePlaceholder">Please select</option>
+          <option value="undergrad1" id="grade1">1st-year Undergraduate</option>
+          <option value="undergrad2" id="grade2">2nd-year Undergraduate</option>
+          <option value="undergrad3" id="grade3">3rd-year Undergraduate</option>
+          <option value="undergrad4" id="grade4">4th-year Undergraduate</option>
+          <option value="master1" id="master1">1st-year Master’s Student</option>
+          <option value="master2" id="master2">2nd-year Master’s Student</option>
+          <option value="doctoral" id="doctoral">Doctoral Student</option>
+          <option value="other" id="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <span class="group-label">
+          <span id="graduationLabel">Expected Graduation Year & Month</span><span class="required" data-required>Required</span>
+        </span>
+
+        <div class="graduation-row">
+          <select id="graduationYear" name="graduationYear" required>
+            <option value="" id="gradYearPlaceholder">Graduation Year</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+          </select>
+
+          <select id="graduationMonth" name="graduationMonth" required>
+            <option value="" id="gradMonthPlaceholder">Graduation Month</option>
+            <option value="1" id="month1">January</option>
+            <option value="2" id="month2">February</option>
+            <option value="3" id="month3">March</option>
+            <option value="4" id="month4">April</option>
+            <option value="5" id="month5">May</option>
+            <option value="6" id="month6">June</option>
+            <option value="7" id="month7">July</option>
+            <option value="8" id="month8">August</option>
+            <option value="9" id="month9">September</option>
+            <option value="10" id="month10">October</option>
+            <option value="11" id="month11">November</option>
+            <option value="12" id="month12">December</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">
+          <span id="emailLabel">Email Address</span><span class="required" data-required>Required</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="e.g. example@example.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <span class="group-label">
+          <span id="internshipLabel">Internship Preference</span><span class="required" data-required>Required</span>
+        </span>
+
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="internship" value="1day" required />
+            <span>1day</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="internship" value="3days" />
+            <span>3days</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="internship" value="No" />
+            <span id="internshipNo">No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="group-label">
+          <span id="interviewLabel">Would you like a recruitment interview?</span><span class="required" data-required>Required</span>
+        </span>
+
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="interview" value="Yes" required />
+            <span id="interviewYes">Yes</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="interview" value="No" />
+            <span id="interviewNo">No</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" id="submitButton">Submit Response</button>
+
+      <div class="message" id="successMessage">
+        Your response will be sent to the recruitment contact after submission.
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("applicationForm");
+    const successMessage = document.getElementById("successMessage");
+    const languageSelect = document.getElementById("language");
+
+    const translations = {
+      en: {
+        htmlLang: "en",
+        title: "Recruitment & Internship Application Form",
+        description: 'Please complete the following form.<br />All fields marked “Required” must be completed.',
+        languageLabel: "Language / 言語",
+        required: "Required",
+        nameLabel: "Name",
+        namePlaceholder: "e.g. Taro Yamada",
+        gradeLabel: "Academic Year",
+        gradePlaceholder: "Please select",
+        grades: [
+          "1st-year Undergraduate",
+          "2nd-year Undergraduate",
+          "3rd-year Undergraduate",
+          "4th-year Undergraduate",
+          "1st-year Master’s Student",
+          "2nd-year Master’s Student",
+          "Doctoral Student",
+          "Other"
+        ],
+        graduationLabel: "Expected Graduation Year & Month",
+        gradYearPlaceholder: "Graduation Year",
+        gradMonthPlaceholder: "Graduation Month",
+        months: [
+          "January","February","March","April","May","June",
+          "July","August","September","October","November","December"
+        ],
+        emailLabel: "Email Address",
+        emailPlaceholder: "e.g. example@example.com",
+        internshipLabel: "Internship Preference",
+        internshipNo: "No",
+        interviewLabel: "Would you like a recruitment interview?",
+        interviewYes: "Yes",
+        interviewNo: "No",
+        submit: "Submit Response",
+        success: "Your response has been submitted."
+      },
+
+      ja: {
+        htmlLang: "ja",
+        title: "採用・インターンシップ回答フォーム",
+        description: "以下の項目をご入力ください。<br />「必須」と表示されている項目はすべて入力してください。",
+        languageLabel: "言語 / Language",
+        required: "必須",
+        nameLabel: "名前",
+        namePlaceholder: "例：山田 太郎",
+        gradeLabel: "学年",
+        gradePlaceholder: "選択してください",
+        grades: [
+          "大学1年",
+          "大学2年",
+          "大学3年",
+          "大学4年",
+          "大学院 修士1年",
+          "大学院 修士2年",
+          "大学院 博士課程",
+          "その他"
+        ],
+        graduationLabel: "卒業予定年度・卒業月",
+        gradYearPlaceholder: "卒業予定年度",
+        gradMonthPlaceholder: "卒業予定月",
+        months: [
+          "1月","2月","3月","4月","5月","6月",
+          "7月","8月","9月","10月","11月","12月"
+        ],
+        emailLabel: "メールアドレス",
+        emailPlaceholder: "例：example@example.com",
+        internshipLabel: "インターンシップ希望",
+        internshipNo: "希望しない",
+        interviewLabel: "採用面接を希望しますか？",
+        interviewYes: "はい",
+        interviewNo: "いいえ",
+        submit: "回答を送信",
+        success: "回答を送信しました。"
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.title;
+
+      document.getElementById("formTitle").textContent = t.title;
+      document.getElementById("formDescription").innerHTML = t.description;
+      document.getElementById("languageLabel").textContent = t.languageLabel;
+
+      document.querySelectorAll("[data-required]").forEach(el => {
+        el.textContent = t.required;
+      });
+
+      document.getElementById("nameLabel").textContent = t.nameLabel;
+      document.getElementById("name").placeholder = t.namePlaceholder;
+
+      document.getElementById("gradeLabel").textContent = t.gradeLabel;
+      document.getElementById("gradePlaceholder").textContent = t.gradePlaceholder;
+
+      const gradeIds = ["grade1","grade2","grade3","grade4","master1","master2","doctoral","other"];
+      gradeIds.forEach((id, i) => {
+        document.getElementById(id).textContent = t.grades[i];
+      });
+
+      document.getElementById("graduationLabel").textContent = t.graduationLabel;
+      document.getElementById("gradYearPlaceholder").textContent = t.gradYearPlaceholder;
+      document.getElementById("gradMonthPlaceholder").textContent = t.gradMonthPlaceholder;
+
+      for (let i = 1; i <= 12; i++) {
+        document.getElementById("month" + i).textContent = t.months[i - 1];
+      }
+
+      document.getElementById("emailLabel").textContent = t.emailLabel;
+      document.getElementById("email").placeholder = t.emailPlaceholder;
+
+      document.getElementById("internshipLabel").textContent = t.internshipLabel;
+      document.getElementById("internshipNo").textContent = t.internshipNo;
+
+      document.getElementById("interviewLabel").textContent = t.interviewLabel;
+      document.getElementById("interviewYes").textContent = t.interviewYes;
+      document.getElementById("interviewNo").textContent = t.interviewNo;
+
+      document.getElementById("submitButton").textContent = t.submit;
+      successMessage.innerHTML = t.success;
+
+      successMessage.style.display = "none";
+    }
+
+    languageSelect.addEventListener("change", function () {
+      setLanguage(this.value);
+    });
+
+
+    setLanguage(languageSelect.value);
+  </script>
+</body>
+</html>
